@@ -1,0 +1,10 @@
+services:
+  stripe-transactions-generator:
+    build: .
+    image: stripe-transactions-generator:local
+    container_name: stripe-transactions-generator-hourly
+    env_file:
+      - .env
+    environment:
+      SEED_INTERVAL_SECONDS: "3600"
+    restart: unless-stopped

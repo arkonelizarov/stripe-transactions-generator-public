@@ -1,0 +1,26 @@
+{
+  "name": "stripe-sandbox-seeder",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seed": "node src/seed-transactions.mjs",
+    "seed:mixed": "node src/seed-in-out-transactions.mjs",
+    "seed:payouts": "node src/seed-payouts.mjs",
+    "seed:categories": "node src/seed-category-batches.mjs",
+    "seed:varied": "node src/seed-varied-types.mjs",
+    "seed:platform-payouts": "node src/seed-platform-payouts.mjs",
+    "seed:all-types": "node src/seed-all-types-30.mjs",
+    "seed:all-types:hourly": "node src/seed-all-types-30.mjs --min 10 --max 15",
+    "seed:catalog": "node src/seed-catalog.mjs",
+    "repair:product-images": "node src/repair-product-images.mjs",
+    "notify:daily-summary": "node src/send-daily-summary.mjs",
+    "seed:stage": "node src/seed-staged.mjs",
+    "seed:stage:verified": "node src/seed-staged.mjs --stage core,billing,checkout"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "sharp": "^0.34.5",
+    "stripe": "^17.5.0"
+  }
+}
